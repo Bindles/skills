@@ -6,7 +6,7 @@ These are plain repository files. They are not installed as account skills, so F
 
 ## parallel-delivery
 
-Plan independent work as file-disjoint cards, run flat waves, integrate between waves, and verify each agent's claims.
+Plan independent work as file-disjoint cards, run flat waves, integrate between waves, and verify each agent's claims. File-owning cards use workspace-capable agents, and success means the files exist on disk.
 
 - [Read the skill](parallel-delivery/SKILL.md)
 - [Open the web copy](https://bindles.github.io/skills/)

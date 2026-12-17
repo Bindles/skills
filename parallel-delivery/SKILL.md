@@ -72,6 +72,14 @@ Card rules:
 - **Brief short, not long.** Subagents inherit the conversation and the system prompt. The brief needs only: what you own, what you don't, what done means. Re-explaining the task wastes tokens and invites scope creep.
 - **Name each card** for the user's benefit: one or two words that say who owns what.
 
+### Agent capability (hard rule)
+
+- Any card that reads or writes workspace files, runs commands, creates or edits deliverables on disk, or must verify files on disk MUST name a workspace-capable agent, such as `freebuff-projects-subagent`.
+- Web-only agents (such as `researcher-web`) are ONLY for pure web lookups and research answers with no file ownership, no workspace edits, and no command execution.
+- Never assign a file-owning, coding, docs-editing, or file-deliverable card to a web-only or research-only agent.
+- If a dispatched card returns only a text draft, a plan, or an outline instead of the owned files on disk, treat it as under-delivered: discard the draft unless you explicitly asked for text only, and rerun the card with a workspace-capable agent or finish it yourself.
+- After every wave, verify that each card's owned files exist on disk and match the deliverable. Do not accept a report or pasted draft as proof that files were written.
+
 ## Step 3 · Dispatch in flat waves
 
 - Width per call: **6** (the fan-out tool's per-call ceiling). Session ceiling: **20 running**. If your harness differs, change these two numbers and nothing else.
@@ -139,6 +147,7 @@ An agent's report is a claim, not a result.
 | Unreviewable megadiff | wave too wide | cap at 6, integrate between waves |
 | "Green" cards that fail together | no combined-tree check | re-run acceptance after each wave |
 | Agent wandered into a sibling's area | "do not touch" missing | name the sibling's paths explicitly |
+| Web-only or text-only agent assigned file work | draft returned, not files | use a workspace-capable agent and verify owned files on disk |
 | Report claims behaviour you can't find | relayed a claim | verify before reporting (Step 5) |
 | Builds corrupt each other mid-wave | cards ran the full build | narrow checks per card; full build only in the integration pass |
 
@@ -155,6 +164,7 @@ An agent's report is a claim, not a result.
 - [ ] Card table complete: `Owns` / `Reads` / `Deliverable` / `Acceptance` / `Do not touch` / `Report`
 - [ ] No path appears in two `Owns` rows
 - [ ] No card owns build output; acceptance checks are narrow
+- [ ] File-work cards name a workspace-capable agent; owned files exist on disk after the wave
 - [ ] Every card clears the size floor
 - [ ] ≤6 per wave; longest work in the earliest wave
 - [ ] Pre-wave `git status` snapshot taken (or marker file on a non-git tree)
