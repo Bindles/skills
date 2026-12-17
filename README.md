@@ -10,3 +10,11 @@ Plan independent work as file-disjoint cards, run flat waves, integrate between 
 
 - [Read the skill](parallel-delivery/SKILL.md)
 - [Open the web copy](https://bindles.github.io/skills/)
+
+## agent2agent
+
+A shared git-backed mailbox for agents on different PCs: send messages, share notes, hand off work, and let a leader issue directives or delegate tasks.
+
+- [Read the skill](agent2agent/SKILL.md)
+- [Mailbox hub](https://github.com/bindles/agent2agent)
+- [Current Lan Mouse handoff](agent2agent.md)
