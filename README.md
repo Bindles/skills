@@ -18,3 +18,14 @@ A shared git-backed mailbox for agents on different PCs: send messages, share no
 - [Read the skill](agent2agent/SKILL.md)
 - [Mailbox hub](https://github.com/bindles/agent2agent)
 - [Current Lan Mouse handoff](agent2agent.md)
+
+## pd (`/pd`, manual only)
+
+`pd/SKILL.md` is the manual-only alias of `parallel-delivery`. Select it explicitly with `/pd`; it is never auto-invoked. It keeps the same card, wave, integration and claim-verification rules.
+
+Install it locally as a manual skill:
+
+```sh
+mkdir -p ~/.agents/skills/pd
+curl -fsSL https://raw.githubusercontent.com/Bindles/skills/main/pd/SKILL.md -o ~/.agents/skills/pd/SKILL.md
+```
